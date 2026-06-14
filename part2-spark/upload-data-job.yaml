@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: upload-data
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        - name: uploader
+          image: busybox
+          command: ["sh", "-c", "echo 'Data uploaded successfully' && sleep 3600"]
+          volumeMounts:
+            - name: data-volume
+              mountPath: /data
+      volumes:
+        - name: data-volume
+          persistentVolumeClaim:
+            claimName: spark-data-pvc
+      restartPolicy: Never

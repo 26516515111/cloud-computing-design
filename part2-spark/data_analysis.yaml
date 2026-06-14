@@ -1,0 +1,44 @@
+apiVersion: "sparkoperator.k8s.io/v1beta2"
+kind: SparkApplication
+metadata:
+  name: data-analysis
+  namespace: default
+spec:
+  type: Python
+  pythonVersion: "3"
+  mode: cluster
+  image: "swr.cn-north-4.myhuaweicloud.com/wyx1/pyspark:v9"
+  imagePullPolicy: Always
+  mainApplicationFile: "local:///app/data_analysis.py"
+  sparkVersion: "3.5.0"
+  restartPolicy:
+    type: Never
+  volumes:
+    - name: script-volume
+      configMap:
+        name: data-analysis-script
+    - name: data-volume
+      persistentVolumeClaim:
+        claimName: spark-data-pvc
+  driver:
+    cores: 1
+    memory: "1g"
+    serviceAccount: spark-sa
+    nodeSelector:
+      dedicated-spark: "true"
+    volumeMounts:
+      - name: script-volume
+        mountPath: /app
+      - name: data-volume
+        mountPath: /data
+  executor:
+    cores: 1
+    instances: 2
+    memory: "1g"
+    nodeSelector:
+      dedicated-spark: "true"
+    volumeMounts:
+      - name: script-volume
+        mountPath: /app
+      - name: data-volume
+        mountPath: /data

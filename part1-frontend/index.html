@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云计算课程设计 - 前端页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .student-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .student-info h2 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .student-info p {
+            font-size: 1.1em;
+        }
+
+        .api-section {
+            margin-bottom: 30px;
+        }
+
+        .api-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .api-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .api-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .api-card p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .endpoint {
+            background: #e9ecef;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .method {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .method.get {
+            color: #28a745;
+        }
+
+        .method.post {
+            color: #007bff;
+        }
+
+        .method.delete {
+            color: #dc3545;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .result {
+            background: #1a1a2e;
+            color: #00ff88;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Consolas', monospace;
+            margin-top: 15px;
+            display: none;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #999;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>云计算技术课程设计</h1>
+        <p class="subtitle">Cloud Computing Technologies - Course Project</p>
+
+        <div class="student-info">
+            <h2>学生信息</h2>
+            <li>
+                <p>学号：2023112585</p>
+                <p>姓名：吴雨轩</p>
+                <p>班级：计算机04班</p>
+            </li>
+            <li>
+                <p>学号：2023112572</p>
+                <p>姓名：罗毅</p>
+                <p>班级：计算机01班</p>
+            </li>
+
+        </div>
+
+        <div class="api-section">
+            <h2>API 测试面板</h2>
+
+            <div class="api-card">
+                <h3>健康检查</h3>
+                <p>检查后端服务是否正常运行</p>
+                <span class="endpoint">
+                    <span class="method get">GET</span>
+                    /api/ping
+                </span>
+                <br>
+                <button class="btn" onclick="testPing()">测试连接</button>
+                <div id="ping-result" class="result"></div>
+            </div>
+
+            <div class="api-card">
+                <h3>获取服务信息</h3>
+                <p>获取后端服务的基本信息</p>
+                <span class="endpoint">
+                    <span class="method get">GET</span>
+                    /api/info
+                </span>
+                <br>
+                <button class="btn" onclick="testInfo()">获取信息</button>
+                <div id="info-result" class="result"></div>
+            </div>
+
+            <div class="api-card">
+                <h3>存储测试数据</h3>
+                <p>向 Redis 写入测试键值对</p>
+                <span class="endpoint">
+                    <span class="method post">POST</span>
+                    /api/set
+                </span>
+                <br>
+                <button class="btn" onclick="testSetData()">写入数据</button>
+                <div id="set-result" class="result"></div>
+            </div>
+
+            <div class="api-card">
+                <h3>获取存储数据</h3>
+                <p>从 Redis 读取测试数据</p>
+                <span class="endpoint">
+                    <span class="method get">GET</span>
+                    /api/get/testkey
+                </span>
+                <br>
+                <button class="btn" onclick="testGetData()">读取数据</button>
+                <div id="get-result" class="result"></div>
+            </div>
+
+            <div class="api-card">
+                <h3>获取 Redis 统计</h3>
+                <p>查看 Redis 运行状态和统计信息</p>
+                <span class="endpoint">
+                    <span class="method get">GET</span>
+                    /api/stats
+                </span>
+                <br>
+                <button class="btn" onclick="testStats()">获取统计</button>
+                <div id="stats-result" class="result"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>云计算技术课程设计 | Flask + Redis + Kubernetes</p>
+            <p>© 2024-2025 学年</p>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+
+        function showResult(elementId, data) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function testPing() {
+            try {
+                const response = await fetch(`${API_BASE}/api/ping`);
+                const data = await response.json();
+                showResult('ping-result', data);
+            } catch (error) {
+                showResult('ping-result', { error: error.message });
+            }
+        }
+
+        async function testInfo() {
+            try {
+                const response = await fetch(`${API_BASE}/api/info`);
+                const data = await response.json();
+                showResult('info-result', data);
+            } catch (error) {
+                showResult('info-result', { error: error.message });
+            }
+        }
+
+        async function testSetData() {
+            try {
+                const response = await fetch(`${API_BASE}/api/set`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        key: 'testkey',
+                        value: 'hello from frontend'
+                    })
+                });
+                const data = await response.json();
+                showResult('set-result', data);
+            } catch (error) {
+                showResult('set-result', { error: error.message });
+            }
+        }
+
+        async function testGetData() {
+            try {
+                const response = await fetch(`${API_BASE}/api/get/testkey`);
+                const data = await response.json();
+                showResult('get-result', data);
+            } catch (error) {
+                showResult('get-result', { error: error.message });
+            }
+        }
+
+        async function testStats() {
+            try {
+                const response = await fetch(`${API_BASE}/api/stats`);
+                const data = await response.json();
+                showResult('stats-result', data);
+            } catch (error) {
+                showResult('stats-result', { error: error.message });
+            }
+        }
+    </script>
+</body>
+
+</html>
