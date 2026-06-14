@@ -20,8 +20,4 @@ env/
 .DS_Store
 Thumbs.db
 
-# Kubernetes secrets (敏感信息不入库)
-*mrfz-kubeconfig*
-*-secret.yaml
-part1-k8s/secret.yaml
-part1-k8s/swr-secret.yaml
+
