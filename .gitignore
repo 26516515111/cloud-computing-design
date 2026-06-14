@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kubernetes secrets (敏感信息不入库)
+*mrfz-kubeconfig*
+*-secret.yaml
+part1-k8s/secret.yaml
+part1-k8s/swr-secret.yaml
